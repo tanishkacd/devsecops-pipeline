@@ -1,15 +1,17 @@
-# Use a slim, specific base image (avoid 'latest' tag for reproducibility)
 FROM python:3.11-slim
 
-# Create a non-root user (good practice, also helps you avoid some Trivy/K8s findings)
 RUN useradd -m -u 1000 appuser
 
 WORKDIR /app
 
 COPY app/requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel && pip install --no-cache-dir -r requirements.txt
+
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir -r requirements.txt
 
 COPY app/ .
+COPY dashboard/ ./dashboard/
+COPY history/ ./history/
 
 USER appuser
 
