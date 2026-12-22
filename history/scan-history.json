@@ -78,5 +78,15 @@
     "MEDIUM": 73,
     "LOW": 69,
     "UNKNOWN": 0
+  },
+  {
+    "timestamp": "2026-12-22T14:13:40Z",
+    "commit": "aaf8aa9",
+    "total": 196,
+    "CRITICAL": 0,
+    "HIGH": 54,
+    "MEDIUM": 73,
+    "LOW": 69,
+    "UNKNOWN": 0
   }
 ]
