@@ -18,6 +18,8 @@ jobs:
   # 1. BUILD STAGE
   # =====================================
   build:
+
+
     runs-on: ubuntu-latest
 
     steps:
@@ -97,17 +99,16 @@ jobs:
           output: trivy-report.json
           severity: CRITICAL,HIGH,MEDIUM,LOW
 
+
       - name: Record scan history
         if: always()
         run: |
           if [ -f trivy-report.json ]; then
-            py
+            python3 scripts/parse_trivy.py \
+              trivy-report.json \
+              history/scan-history.json
+          fi
 
-      - name: Commit updated scan history
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
       - name: Commit updated scan history
         if: always()
         run: |
